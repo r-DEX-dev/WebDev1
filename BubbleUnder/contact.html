@@ -3,6 +3,7 @@
 <head>
   <link rel="stylesheet" href = "css/style.css">
   <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Bubble Under - The diving club for the south-west UK</title>
 </head>
 
@@ -17,9 +18,12 @@
 <section id="content">
 <nav>
   <ul>
-    <li> <a href="index.html">Home</a> </li>
-    <li> <a href="about.html">About Us</a> </li>
-    <li> <a href="contact.html">Contact Us</a> </li>
+    <li><a href="index.html">Home</a></li>
+    <li><a href="about.html">About Us</a></li>
+    <li><a href="events.html">Club Events</a></li>
+    <li><a href="contact.html" aria-current="page">Contact Us</a></li>
+    <li><a href="gallery.html">Image Gallery</a></li>
+    <li><a href="index.html#weekly-labs">Weekly Labs</a></li>
   </ul>
 </nav>
 
@@ -27,6 +31,62 @@
 <main>
     <h2>Contact Us</h2>
     <p>To find out more, contact Club Secretary Bob Dobalina on 01793 641207 or email <a href ="mailto:bob@bubbleunder.com">bob@bubbleunder.com</a>.</p>
+    <form action="process.html" method="get" id="contact">
+      <div class="form-row">
+        <label for="contactname">Contact Name</label>
+        <input type="text" name="contactname" id="contactname" required autofocus
+               pattern="[A-Z][a-z]+( [A-Z][a-z]+)*" title="Start each name with a capital letter.">
+      </div>
+      <div class="form-row">
+        <label for="telephone">Telephone Number</label>
+        <input type="tel" name="telephone" id="telephone" required
+               pattern="(\(\d{3}\)|\d{3})\x2D?\d{6,}" title="Enter at least nine digits, such as 01793641207.">
+      </div>
+      <div class="form-row">
+        <label for="email">Email Address</label>
+        <input type="email" name="email" id="email" required>
+      </div>
+      <div class="form-row">
+        <label for="eventname">Event Name</label>
+        <input type="text" name="eventname" id="eventname" required>
+      </div>
+      <div class="form-row">
+        <label for="eventdate">Event Date</label>
+        <input type="date" name="eventdate" id="eventdate" required>
+      </div>
+      <div class="form-row">
+        <label for="region">What region is the event in?</label>
+        <select name="region" id="region">
+          <option>South West</option>
+          <option>South East</option>
+          <option>Midlands</option>
+          <option>Central</option>
+          <option>London</option>
+          <option>East</option>
+          <option>North</option>
+          <option>Scotland</option>
+          <option>Wales</option>
+          <option>Northern Ireland</option>
+        </select>
+      </div>
+      <p>Please provide any other details that will help us promote the event.</p>
+      <div class="form-row">
+        <label for="details">More details</label>
+        <textarea name="details" id="details" cols="30" rows="7"></textarea>
+      </div>
+      <fieldset class="check">
+        <legend>What is the best time to call you?</legend>
+        <label><input type="radio" name="timetocall" value="morning" checked> In the morning</label>
+        <label><input type="radio" name="timetocall" value="afternoon"> In the afternoon</label>
+        <label><input type="radio" name="timetocall" value="evening"> In the evening</label>
+      </fieldset>
+      <fieldset class="check">
+        <legend>Sharing your event</legend>
+        <label><input type="checkbox" name="publicize" checked> I am happy for this event to be publicized outside BubbleUnder.com.</label>
+      </fieldset>
+      <button type="submit">Send Us the Info</button>
+      <button type="reset">Reset</button>
+    </form>
 </main>
 </section>
 

@@ -1,0 +1,442 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background-color: #edf1f6;
+    color: #263448;
+    font: 16px/1.65 Arial, sans-serif;
+}
+
+/* Page layout and shadow adapted from these MDN examples:
+   https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Flexible_box_layout/Basic_concepts
+   https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/box-shadow
+*/
+.container:not(.ui) {
+    display: flex;
+    flex-direction: column;
+    width: 94%;
+    max-width: 1040px;
+    min-height: 85vh;
+    margin: 30px auto;
+    border: 1px solid #cbd8e7;
+    border-radius: 18px;
+    background-color: white;
+    box-shadow: 0 12px 30px rgba(31, 50, 78, 0.14);
+}
+
+/* Header gradient adapted from MDN:
+   https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/gradient/linear-gradient
+*/
+header {
+    padding: 58px 20px 16px;
+    border-bottom: 1px solid #cbd8e7;
+    border-radius: 17px 17px 0 0;
+    background-image: url("../images/symbol.png"), linear-gradient(to right, #e6effa, #fff, #fbf2e3);
+    background-repeat: no-repeat;
+    background-position: center 15px, center;
+    background-size: 46px auto, cover;
+    text-align: center;
+}
+
+header p {
+    margin: 0 0 14px;
+    color: #172b47;
+    font: bold 25px Georgia, serif;
+}
+
+/* Wrapping navigation based on MDN's flex-wrap example:
+   https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Flexible_box_layout/Basic_concepts#multi-line_flex_containers_with_flex-wrap
+*/
+header .menu,
+header .ui.secondary.menu.site-navigation {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 5px;
+    margin: 0;
+    font-family: Arial, sans-serif;
+}
+
+header .menu a,
+header .ui.secondary.menu.site-navigation > .item {
+    display: flex;
+    align-items: center;
+    min-height: 40px;
+    margin: 0;
+    padding: 8px 12px;
+    border-radius: 8px;
+    color: #263448;
+    font-size: 14px;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+header .menu a:hover,
+header .ui.secondary.menu.site-navigation > .item:hover {
+    background-color: #e1ebf8;
+    color: #172b47;
+}
+
+header .menu a[aria-current="page"],
+header .ui.secondary.menu.site-navigation > .active.item {
+    background-color: #214875;
+    color: white;
+}
+
+main {
+    flex-grow: 1;
+    padding: 34px 40px 42px;
+}
+
+h1, h2, h3 {
+    color: #172b47;
+    font-family: Georgia, serif;
+    line-height: 1.2;
+}
+
+h1 {
+    margin: 0 0 18px;
+    padding-bottom: 12px;
+    border-bottom: 2px solid #d9b67d;
+    font-size: 42px;
+}
+
+h2 {
+    margin: 24px 0 10px;
+    font-size: 24px;
+}
+
+h3 {
+    font-size: 19px;
+}
+
+main p {
+    max-width: 70ch;
+    line-height: 1.65;
+}
+
+main a {
+    color: #194e83;
+    text-decoration: underline;
+}
+
+main a:hover {
+    color: #12355b;
+}
+
+/* Keyboard focus outline adapted from MDN:
+   https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/:focus-visible
+*/
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+    outline: 2px solid #23598f;
+    outline-offset: 2px;
+}
+
+.row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 22px;
+    padding: 22px;
+    border: 1px solid #d4dfec;
+    border-radius: 12px;
+    background-color: #f4f7fc;
+}
+
+.hobby-topics {
+    margin-top: 20px;
+}
+
+.row > .card {
+    flex: 1 1 280px;
+    min-width: 0;
+}
+
+.row > .card h2:first-child,
+.site-grid > .column > h2 {
+    margin-top: 0;
+}
+
+figure {
+    width: 210px;
+    max-width: 100%;
+    margin: 0 0 12px;
+}
+
+figure img,
+.project-preview .ui.bordered.image {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 1px solid #cbd8e7;
+    border-radius: 10px;
+}
+
+.project-preview {
+    width: 360px;
+}
+
+/* Portrait crop adapted from MDN's object-fit example:
+   https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/object-fit#setting_object-fit_for_an_image
+*/
+#photo {
+    height: 250px;
+    object-fit: cover;
+    object-position: center 35%;
+}
+
+figcaption {
+    margin-top: 8px;
+    color: #4b5c72;
+    font-size: 14px;
+    font-style: italic;
+}
+
+blockquote {
+    margin: 20px 0;
+    padding: 10px 16px;
+    border-left: 4px solid #bc8534;
+    background-color: #faf4e7;
+    color: #263448;
+    font-style: italic;
+}
+
+table:not(.ui) {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+caption {
+    margin-bottom: 10px;
+    font-weight: bold;
+    text-align: left;
+}
+
+table:not(.ui) th,
+table:not(.ui) td {
+    padding: 10px;
+    border: 1px solid #d4dfec;
+    text-align: left;
+    vertical-align: top;
+}
+
+table:not(.ui) thead,
+table:not(.ui) tfoot,
+.ui.table.practice-table thead th {
+    background-color: #e6effa;
+    color: #172b47;
+}
+
+table:not(.ui) tbody tr:nth-child(even),
+.ui.table.practice-table tbody tr:nth-child(even) {
+    background-color: #f4f7fc;
+    color: #263448;
+}
+
+footer {
+    padding: 14px 20px;
+    border-top: 1px solid #cbd8e7;
+    border-radius: 0 0 17px 17px;
+    background-color: #f4f7fc;
+    color: #4b5c72;
+    font-size: 14px;
+    text-align: center;
+}
+
+footer p {
+    margin: 0;
+}
+
+/* Feedback form */
+.feedback-form {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    max-width: 760px;
+    padding: 22px;
+    border: 1px solid #d4dfec;
+    border-radius: 12px;
+    background-color: #f4f7fc;
+    color: #263448;
+}
+
+.form-row,
+.form-choices {
+    display: flex;
+    gap: 16px;
+}
+
+.form-choices {
+    flex-wrap: wrap;
+}
+
+.form-field,
+.feedback-form fieldset {
+    flex: 1 1 0;
+    min-width: 0;
+}
+
+.form-field {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.feedback-form fieldset {
+    margin: 0;
+    padding: 0;
+    border: 0;
+}
+
+.form-field label,
+.feedback-form legend {
+    font-weight: bold;
+}
+
+.form-field input,
+.form-field select,
+.form-field textarea {
+    width: 100%;
+    min-height: 42px;
+    padding: 9px 10px;
+    border: 1px solid #869ab3;
+    border-radius: 6px;
+    background-color: white;
+    color: #172b47;
+    font: inherit;
+}
+
+.form-field textarea {
+    resize: vertical;
+}
+
+.form-field small {
+    color: #4b5c72;
+}
+
+.feedback-form input[type="radio"],
+.feedback-form input[type="checkbox"] {
+    accent-color: #214875;
+}
+
+.feedback-button {
+    align-self: flex-start;
+    padding: 10px 16px;
+    border: 0;
+    border-radius: 6px;
+    background-color: #214875;
+    color: white;
+    font: inherit;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.feedback-button:hover {
+    background-color: #17365a;
+    color: white;
+}
+
+#feedback-result:not(:empty) {
+    padding: 10px;
+    border-left: 4px solid #47805f;
+    background-color: #eaf5ee;
+    color: #23563d;
+}
+
+/* Fomantic UI overrides */
+.ui.card.project-card {
+    border: 1px solid #d4dfec;
+    border-left: 4px solid #bc8534;
+    border-radius: 10px;
+    background-color: #f4f7fc;
+    box-shadow: none;
+}
+
+.ui.card.project-card > .content > .header {
+    color: #172b47;
+    font-family: Georgia, serif;
+}
+
+.ui.card.project-card > .extra a {
+    color: #194e83;
+}
+
+.ui.table.practice-table {
+    margin-top: 0;
+    border-color: #cbd8e7;
+    font-size: 15px;
+}
+
+.ui.table.practice-table th:first-child {
+    width: 34%;
+}
+
+.ui.styled.accordion.study-accordion {
+    border: 1px solid #cbd8e7;
+    box-shadow: none;
+}
+
+.ui.styled.accordion.study-accordion > .title {
+    display: block;
+    width: 100%;
+    border-right: 0;
+    border-bottom: 0;
+    border-left: 0;
+    background-color: #f4f7fc;
+    color: #263448;
+    font: inherit;
+    font-weight: bold;
+    text-align: left;
+}
+
+.ui.styled.accordion.study-accordion > .title:hover,
+.ui.styled.accordion.study-accordion > .title.active {
+    background-color: #e6effa;
+    color: #172b47;
+}
+
+.ui.styled.accordion.study-accordion:not(.is-interactive) > .content {
+    display: block;
+}
+
+/* Small-screen layout adapted from MDN's max-width example:
+   https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/CSS_layout/Media_queries
+*/
+@media screen and (max-width: 640px) {
+    .container:not(.ui) {
+        margin: 12px auto;
+    }
+
+    header {
+        padding-right: 10px;
+        padding-left: 10px;
+    }
+
+    main,
+    .row,
+    .feedback-form {
+        padding: 16px;
+    }
+
+    h1 {
+        font-size: 32px;
+    }
+
+    .form-row {
+        flex-direction: column;
+    }
+
+    table:not(.ui) th,
+    table:not(.ui) td,
+    .ui.table.practice-table th,
+    .ui.table.practice-table td {
+        padding: 6px;
+        overflow-wrap: anywhere;
+    }
+}

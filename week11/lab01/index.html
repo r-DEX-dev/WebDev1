@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="../../fomantic-ui/semantic.min.css">
+    <title>Semantic UI Tabular Menu Exercise</title>
+    <link href="css/mycss.css" rel="stylesheet">
+</head>
+<body>
+
+<div class = "ui grid stackable container">
+
+  <nav class="ui tabular menu sixteen wide column" aria-label="Workshop">
+    <a class="active item" href="#welcome">Welcome</a>
+    <a class="item" href="#daniel">Daniel</a>
+    <a class="item" href="#caroline">Caroline</a>
+    <a class="item" href="#brendan">Brendan</a>
+    <a class="item" href="#rebecca">Rebecca</a>
+  </nav>
+
+  <header id="welcome" class="sixteen wide column">
+    <h1>Welcoming More Women into the Software Scene</h1>
+    <h3>July 2026 SETU Workshop</h3>
+    <p><em>by Daniel Choi, Braulio Carreno, Brendan Kemp, and Rebecca Nesson</em></p>
+</header>
+
+<section class="ui ten wide column">
+    <p id="daniel">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Praesent euismod ultrices ante, ac laoreet nulla vestibulum adipiscing.
+        Nam quis justo in augue auctor imperdiet. Curabitur aliquet orci sit amet est posuere consectetur.
+        Fusce nec leo ut massa viverra venenatis. Nam accumsan libero a elit aliquet quis ullamcorper arcu tincidunt.
+        Praesent purus turpis, consectetur quis congue vel, pulvinar at lorem. Vivamus varius condimentum dolor, quis ultricies ipsum porta quis.
+    </p>
+
+     <p id="caroline">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Praesent euismod ultrices ante, ac laoreet nulla vestibulum adipiscing.
+        Nam quis justo in augue auctor imperdiet. Curabitur aliquet orci sit amet est posuere consectetur.
+        Fusce nec leo ut massa viverra venenatis. Nam accumsan libero a elit aliquet quis ullamcorper arcu tincidunt.
+        Praesent purus turpis, consectetur quis congue vel, pulvinar at lorem. Vivamus varius condimentum dolor, quis ultricies ipsum porta quis.</p>
+
+        <p id="brendan">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Praesent euismod ultrices ante, ac laoreet nulla vestibulum adipiscing.
+        Nam quis justo in augue auctor imperdiet. Curabitur aliquet orci sit amet est posuere consectetur.
+        Fusce nec leo ut massa viverra venenatis. Nam accumsan libero a elit aliquet quis ullamcorper arcu tincidunt.
+        Praesent purus turpis, consectetur quis congue vel, pulvinar at lorem. Vivamus varius condimentum dolor, quis ultricies ipsum porta quis.
+    </p>
+
+     <p id="rebecca">
+        Lorem ipsum dolor sit amet, consectetur adipiscing elit. Praesent euismod ultrices ante, ac laoreet nulla vestibulum adipiscing.
+        Nam quis justo in augue auctor imperdiet. Curabitur aliquet orci sit amet est posuere consectetur.
+        Fusce nec leo ut massa viverra venenatis. Nam accumsan libero a elit aliquet quis ullamcorper arcu tincidunt.
+        Praesent purus turpis, consectetur quis congue vel, pulvinar at lorem. Vivamus varius condimentum dolor, quis ultricies ipsum porta quis.
+    </p>
+
+    <p>
+        Lorem ipsum dolor sit amet, consectetur adipiscing elit. Praesent euismod ultrices ante, ac laoreet nulla vestibulum adipiscing.
+        Nam quis justo in augue auctor imperdiet. Curabitur aliquet orci sit amet est posuere consectetur.
+        Fusce nec leo ut massa viverra venenatis. Nam accumsan libero a elit aliquet quis ullamcorper arcu tincidunt.
+        Praesent purus turpis, consectetur quis congue vel, pulvinar at lorem. Vivamus varius condimentum dolor, quis ultricies ipsum porta quis.</p>
+</section>
+<aside class="ui six wide column">
+    <p>
+     <img src="images/michael_durrant.jpg" alt = "Michael Durrant" class = "ui fluid image">
+    </p>
+
+<div  class = "ui two column grid">
+ <div class = "column">
+        <p>
+        <img src="images/girl1.png" alt = "Naomi Meyers" class = "ui fluid image">
+       </p>
+ </div>
+ <div class = "column">
+       <p>
+        <img src="images/girl2.png" alt = "Caroline Obama" class = "ui fluid image">
+       </p>
+ </div>
+</div>
+</aside>
+</div>
+
+
+<script>
+  const workshopLinks = document.querySelectorAll('.tabular.menu .item');
+
+  function updateActiveTab() {
+    const current = window.location.hash || '#welcome';
+    for (const link of workshopLinks) {
+      const active = link.hash === current;
+      link.classList.toggle('active', active);
+      if (active) {
+        link.setAttribute('aria-current', 'location');
+      } else {
+        link.removeAttribute('aria-current');
+      }
+    }
+  }
+
+  window.addEventListener('hashchange', updateActiveTab);
+  updateActiveTab();
+</script>
+</body>
+</html>

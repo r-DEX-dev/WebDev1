@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Site Guide | Maksym Bondarenko</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/fomantic-ui@2.9.4/dist/semantic.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="framework-page">
+<div class="container">
+    <header>
+        <p>Maksym Bondarenko</p>
+        <nav class="ui compact secondary menu site-navigation" aria-label="Main navigation">
+            <a class="item" href="index.html">Home</a>
+            <a class="item" href="about.html">About Me</a>
+            <a class="item" href="skills.html">Skills</a>
+            <a class="item" href="hobbies.html">Hobbies</a>
+            <a class="item" href="contact.html">Contact</a>
+            <a class="item" href="feedback.html">Feedback</a>
+            <a class="item" href="projects.html">Web Projects</a>
+            <a class="active item" href="learning.html" aria-current="page">Site Guide</a>
+        </nav>
+    </header>
+    <main>
+        <div class="ui fluid container">
+            <h1>Site Guide</h1>
+            <p>Find my projects, try the feedback form or explore my interests.</p>
+            <div class="ui two column stackable grid site-grid">
+                <section class="column">
+                    <h2>Explore MyWeb</h2>
+                    <table class="ui celled unstackable table practice-table">
+                        <caption>Pages and what you can do there</caption>
+                        <thead>
+                            <tr>
+                                <th scope="col">Page</th>
+                                <th scope="col">What you can do</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <th scope="row"><a href="projects.html">Web Projects</a></th>
+                                <td>Visit Bubble Under, my diving club website for Website Development 1.</td>
+                            </tr>
+                            <tr>
+                                <th scope="row"><a href="hobbies.html">Hobbies</a></th>
+                                <td>Read about games, drawing, chess and Go.</td>
+                            </tr>
+                            <tr>
+                                <th scope="row"><a href="feedback.html">Feedback</a></th>
+                                <td>Try the form with sample details and see how it checks your answers.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </section>
+                <section class="column">
+                    <h2>Frequently asked questions</h2>
+                    <div class="ui fluid styled accordion study-accordion">
+                        <button type="button" class="active title" aria-expanded="true" aria-controls="project-answer" disabled>
+                            <i class="dropdown icon" aria-hidden="true"></i> How do I open Bubble Under?
+                        </button>
+                        <div class="active content" id="project-answer">
+                            <p>Go to <a href="projects.html">Web Projects</a> and select Open Bubble Under.</p>
+                        </div>
+                        <button type="button" class="title" aria-expanded="true" aria-controls="validation-answer" disabled>
+                            <i class="dropdown icon" aria-hidden="true"></i> What happens if the rating is outside the range?
+                        </button>
+                        <div class="content" id="validation-answer">
+                            <p>The browser blocks submission and points to the rating field. The rating must be a whole number between 1 and 5.</p>
+                        </div>
+                        <button type="button" class="title" aria-expanded="true" aria-controls="contact-answer" disabled>
+                            <i class="dropdown icon" aria-hidden="true"></i> Where can I find your contact details?
+                        </button>
+                        <div class="content" id="contact-answer">
+                            <p>The <a href="contact.html">Contact</a> page has my email address and profile links.</p>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </main>
+    <footer>
+        <p>MyWeb · Maksym Bondarenko</p>
+    </footer>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/jquery@3.7.1/dist/jquery.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/fomantic-ui@2.9.4/dist/semantic.min.js"></script>
+<script>
+    if (window.jQuery && jQuery.fn.accordion) {
+        const accordion = jQuery('.study-accordion');
+
+        accordion.accordion({
+            exclusive: false,
+            animateChildren: false,
+            duration: 0,
+            onOpening() {
+                this.prev('.title').attr('aria-expanded', 'true');
+            },
+            onClosing() {
+                this.prev('.title').attr('aria-expanded', 'false');
+            }
+        });
+
+        accordion.find('.title').each(function () {
+            this.setAttribute('aria-expanded', this.classList.contains('active'));
+            this.disabled = false;
+        });
+        accordion.addClass('is-interactive');
+    }
+</script>
+</body>
+</html>

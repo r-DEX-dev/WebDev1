@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Car Booking</title>
+    <link rel="stylesheet" href="css/style.css">
+  </head>
+
+  <body>
+    <div id="container">
+      <header>
+        <h1>Book a Car</h1>
+      </header>
+      <main>
+        <section id="form">
+          <h2>Contact Us</h2>
+
+          <form action="process.html" method="get" id="booking">
+            <div class="form-row">
+              <label for="contactname">Name</label>
+              <input type="text" id="contactname" name="contactname" required autofocus pattern="[A-Z][a-z]+( [A-Z][a-z]+)*" title="Start each name with a capital letter, followed by lowercase letters.">
+            </div>
+
+            <div class="form-row">
+              <label for="email">Email Address</label>
+              <input type="email" id="email" name="email" required pattern="[^\s@]+@[^\s@]+\.[^\s@]+" title="Enter an email address such as name@example.com.">
+            </div>
+
+            <p id="licence-label">Do you have a driver's licence?</p>
+            <div role="group" aria-labelledby="licence-label">
+              <label><input type="radio" name="licence" value="yes"> Yes</label>
+              <label><input type="radio" name="licence" value="no"> No</label>
+            </div>
+
+            <div class="form-row">
+              <label for="age">Age</label>
+              <input type="number" id="age" name="age" min="17" max="80" required title="Enter an age from 17 to 80.">
+            </div>
+
+            <div class="form-row">
+              <label for="eventdate">Event Date</label>
+              <input type="date" id="eventdate" name="eventdate" required title="Select an event date.">
+            </div>
+
+            <div class="form-row">
+              <label for="car">Choose a car</label>
+              <select id="car" name="car">
+                <option>Ford Focus</option>
+                <option>Hyundai Tucson</option>
+                <option>Toyota Rav4</option>
+                <option>Renault Kadjar</option>
+                <option>Nissan Qashqai</option>
+              </select>
+            </div>
+
+            <p><label for="details">Please provide any other details about your booking.</label></p>
+            <textarea name="details" id="details" rows="5"></textarea>
+
+            <button type="submit">Submit</button>
+            <button type="reset">Reset</button>
+          </form>
+        </section>
+        <section id="image">
+          <figure>
+            <img src="images/car.jfif" alt="Car" class="ui fluid image">
+            <figcaption>Car Rental</figcaption>
+          </figure>
+        </section>
+      </main>
+    </div>
+  </body>
+</html>

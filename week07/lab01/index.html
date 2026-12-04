@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>Animals</title>
+    <style>
+	 body {
+       font-family: sans-serif;
+     }
+
+     table {
+       border-collapse: collapse;
+       border: 2px solid rgb(200,200,200);
+       letter-spacing: 1px;
+       font-size: 0.8rem;
+       margin:0em 0em 3em 1em;
+     }
+
+     td, th {
+       border: 1px solid rgb(190,190,190);
+       padding: 10px 20px;
+     }
+
+     th {
+       background-color: rgb(235,235,235);
+     }
+
+     caption {
+	   text-align:left;
+     }
+	</style>
+  </head>
+  <body>
+    <h1>Animals</h1>
+
+    <table>
+      <caption>Simple Dog table</caption>
+      <thead>
+        <tr><th scope="col">Name</th><th scope="col">Age</th></tr>
+      </thead>
+      <tbody>
+        <tr><th scope="row">Knocky</th><td>16</td></tr>
+        <tr><th scope="row">Flor</th><td>9</td></tr>
+        <tr><th scope="row">Ella</th><td>10</td></tr>
+        <tr><th scope="row">Juan</th><td>5</td></tr>
+      </tbody>
+    </table>
+
+    <table>
+      <caption>Advanced Dog table</caption>
+      <thead>
+        <tr><td></td><th scope="col">Knocky</th><th scope="col">Flor</th><th scope="col">Ella</th><th scope="col">Juan</th></tr>
+      </thead>
+      <tbody>
+        <tr><th scope="row">Breed</th><td>Jack Russell</td><td>Poodle</td><td>Streetdog</td><td>Cocker Spaniel</td></tr>
+        <tr><th scope="row">Age</th><td>16</td><td>9</td><td>10</td><td>5</td></tr>
+        <tr><th scope="row">Owner</th><td>Mother-in-law</td><td>Me</td><td>Me</td><td>Sister-in-law</td></tr>
+        <tr><th scope="row">Eating Habits</th><td>Eats everyone's leftovers</td><td>Nibbles at food</td><td>Hearty eater</td><td>Will eat till he explodes</td></tr>
+      </tbody>
+    </table>
+
+    <table>
+      <caption>Animal table</caption>
+      <thead>
+        <tr><th colspan="2" scope="colgroup">Animals</th></tr>
+      </thead>
+      <tbody>
+        <tr><th colspan="2">Hippopotamus</th></tr>
+        <tr><th rowspan="2">Horse</th><td>Mare</td></tr>
+        <tr><td>Stallion</td></tr>
+        <tr><th colspan="2">Crocodile</th></tr>
+        <tr><th rowspan="2">Chicken</th><td>Hen</td></tr>
+        <tr><td>Rooster</td></tr>
+      </tbody>
+    </table>
+  </body>
+</html>

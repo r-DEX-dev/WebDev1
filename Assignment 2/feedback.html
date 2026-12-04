@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feedback | Maksym Bondarenko</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="container">
+    <header>
+        <p>Maksym Bondarenko</p>
+        <nav class="menu" aria-label="Main navigation">
+            <a href="index.html">Home</a>
+            <a href="about.html">About Me</a>
+            <a href="skills.html">Skills</a>
+            <a href="hobbies.html">Hobbies</a>
+            <a href="contact.html">Contact</a>
+            <a href="feedback.html" aria-current="page">Feedback</a>
+            <a href="projects.html">Web Projects</a>
+            <a href="learning.html">Site Guide</a>
+        </nav>
+    </header>
+    <main>
+        <h1>Website Feedback</h1>
+        <p id="feedback-intro">Use sample details to try the form. Your browser checks your answers without sending them anywhere.</p>
+        <form class="feedback-form" method="post" aria-describedby="feedback-intro">
+            <div class="form-row">
+                <div class="form-field">
+                    <label for="display-name">Display name (required)</label>
+                    <input type="text" id="display-name" name="display-name" maxlength="24"
+                        pattern="\p{L}[\p{L}\p{M}\p{N} ]{1,23}" required
+                        title="Use 2 to 24 characters. Start with a letter and use only letters, numbers and spaces."
+                        aria-describedby="name-hint">
+                    <small id="name-hint">Start with a letter. Use 2–24 letters, numbers or spaces.</small>
+                </div>
+                <div class="form-field">
+                    <label for="rating">Site rating (required)</label>
+                    <input type="number" id="rating" name="rating" min="1" max="5" step="1"
+                        required aria-describedby="rating-hint">
+                    <small id="rating-hint">Choose a whole number from 1 to 5.</small>
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="form-field">
+                    <label for="favourite-page">Favourite page (required)</label>
+                    <select id="favourite-page" name="favourite-page" required>
+                        <option value="">Choose a page</option>
+                        <option value="home">Home</option>
+                        <option value="about">About Me</option>
+                        <option value="skills">Skills</option>
+                        <option value="hobbies">Hobbies</option>
+                        <option value="contact">Contact</option>
+                        <option value="feedback">Feedback</option>
+                        <option value="projects">Web Projects</option>
+                        <option value="learning">Site Guide</option>
+                    </select>
+                </div>
+                <fieldset>
+                    <legend>Was the site easy to navigate? (required)</legend>
+                    <div class="form-choices">
+                        <label><input type="radio" name="navigation" value="yes" required> Yes</label>
+                        <label><input type="radio" name="navigation" value="no"> No</label>
+                    </div>
+                </fieldset>
+            </div>
+            <div class="form-field">
+                <label for="comments">What could be improved? (optional)</label>
+                <textarea id="comments" name="comments" rows="4" maxlength="500"></textarea>
+            </div>
+            <label class="form-confirmation">
+                <input type="checkbox" name="sample-details" value="yes" required>
+                I used sample details (required).
+            </label>
+            <button type="submit" class="feedback-button" disabled>Check feedback</button>
+            <output id="feedback-result"></output>
+            <noscript><p>Enable JavaScript to try the feedback form.</p></noscript>
+        </form>
+    </main>
+    <footer>
+        <p>MyWeb · Maksym Bondarenko</p>
+    </footer>
+</div>
+<script>
+    const feedbackForm = document.querySelector('.feedback-form');
+    const feedbackResult = document.querySelector('#feedback-result');
+
+    feedbackForm.addEventListener('submit', (event) => {
+        event.preventDefault();
+        feedbackResult.textContent = 'Your sample feedback passed validation.';
+    });
+
+    feedbackForm.addEventListener('input', () => {
+        feedbackResult.textContent = '';
+    });
+
+    feedbackForm.querySelector('button').disabled = false;
+</script>
+</body>
+</html>
