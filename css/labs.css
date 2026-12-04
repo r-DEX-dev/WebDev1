@@ -43,7 +43,7 @@ h1 {
 
 .labs {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: minmax(0, 1fr);
     align-items: start;
     gap: 18px;
     padding: clamp(14px, 4vw, 32px);
@@ -97,7 +97,6 @@ a:focus-visible {
     }
 
     .labs {
-        grid-template-columns: minmax(0, 1fr);
         gap: 12px;
     }
 }
